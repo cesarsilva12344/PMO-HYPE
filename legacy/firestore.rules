@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Document Validation
+    function isValidDocument(doc) {
+      return doc.projectId is string && doc.projectId.size() <= 200
+          && doc.documentType in ['status_report', 'change_request']
+          && doc.payload is map;
+    }
+
+    match /documents/{docId} {
+      allow list: if isSignedIn();
+      allow get: if isSignedIn();
+      allow create: if isSignedIn() && isValidDocument(incoming());
+      allow update: if isSignedIn() && isValidDocument(incoming()) 
+                     && incoming().diff(resource.data).affectedKeys().hasOnly(['payload', 'status', 'fileName']);
+      allow delete: if false; // Deny deletion for history integrity
+    }
+    
+    // Testing connection path
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

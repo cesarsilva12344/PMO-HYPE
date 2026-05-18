@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/portfolio/page": "app/portfolio/page.js",
+  "/prompts/page": "app/prompts/page.js",
+  "/reports/[id]/page": "app/reports/[id]/page.js",
+  "/comunicacao/page": "app/comunicacao/page.js",
+  "/settings/page": "app/settings/page.js"
+}

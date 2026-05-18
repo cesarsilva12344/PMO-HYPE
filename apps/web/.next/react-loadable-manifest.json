@@ -1,0 +1,20 @@
+{
+  "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\components\\react-dev-overlay\\internal\\helpers\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
+    "id": "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\components\\react-dev-overlay\\internal\\helpers\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_pnpm_next_15_1_0_react-dom_19_2_6_react_19_2_6__react_19_2_6_-e4983c.js"
+    ]
+  },
+  "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app",
+    "files": [
+      "static/chunks/node_modules_pnpm_next_15_1_0_react-dom_19_2_6_react_19_2_6__react_19_2_6_node_modules_next_d-33526f.js"
+    ]
+  },
+  "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": "..\\..\\..\\node_modules\\.pnpm\\next@15.1.0_react-dom@19.2.6_react@19.2.6__react@19.2.6\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error",
+    "files": [
+      "static/chunks/node_modules_pnpm_next_15_1_0_react-dom_19_2_6_react_19_2_6__react_19_2_6_node_modules_next_d-d0f8f3.js"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "organization": {
+      "title": "Organization",
+      "description": "Enterprise tenant",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "Corporate project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "clientName": { "type": "string" },
+        "manager": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "on_hold", "completed"] },
+        "organizationId": { "type": "string" }
+      },
+      "required": ["name", "clientName", "organizationId"]
+    },
+    "template": {
+      "title": "Document Template",
+      "description": "Definition of placeholders and slide layout",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "schema": { "type": "object", "description": "JSON Schema for the form" },
+        "placeholders": { "type": "object", "description": "Mapping of keys to slide positions" }
+      }
+    },
+    "document": {
+      "title": "Generated Document",
+      "description": "An instance of a template with specific data",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "templateId": { "type": "string" },
+        "weekReference": { "type": "string" },
+        "payload": { "type": "object" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      }
+    }
+  },
+  "firestore": {
+    "/organizations": { "schema": "organization", "description": "Tenants" },
+    "/projects": { "schema": "project", "description": "Projects list" },
+    "/templates": { "schema": "template", "description": "Available report templates" },
+    "/documents": { "schema": "document", "description": "Weekly reports and data" }
+  }
+}
